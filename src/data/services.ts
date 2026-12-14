@@ -9,6 +9,7 @@ export type ServiceItem = {
 }
 
 export type ServiceGroup = {
+  id: string
   description: string
   services: ServiceItem[]
   title: string
@@ -16,6 +17,7 @@ export type ServiceGroup = {
 
 export const serviceGroups: ServiceGroup[] = [
   {
+    id: 'product-platform-engineering',
     description:
       'Product and platform engineering for teams that need reliable, scalable software built around real workflows.',
     title: 'Product & Platform Engineering',
@@ -47,55 +49,66 @@ export const serviceGroups: ServiceGroup[] = [
           'SaaS products with clean architecture, user flows, dashboards, and admin systems.',
         title: 'SaaS Product Development',
       },
+      {
+        cta: 'Modernize infrastructure',
+        href: '/contact?type=cloud-infrastructure',
+        outcome: 'Resilient, automated cloud infrastructure designed for uptime and growth.',
+        problem: 'Hosting, environments, and deployments lack stability, scaling, or automation.',
+        solution:
+          'Cloud infrastructure, DevOps pipelines, containerization, and modern architecture.',
+        title: 'Cloud & DevOps Architecture',
+      },
     ],
   },
   {
+    id: 'intelligence-automation',
     description:
-      'AI, Voice AI, agents, and automation systems that reduce manual work and improve response speed.',
+      'AI, Voice AI, document intelligence, and automation systems that reduce manual work and improve response speed.',
     title: 'Intelligence & Automation',
     services: [
       {
         accent: 'cyan',
-        cta: 'Explore AI opportunities',
+        cta: 'Explore Generative AI',
         href: '/contact?type=ai-solution',
-        outcome: 'Faster knowledge access, smarter workflows, and better team productivity.',
-        problem: 'Teams want practical AI adoption but need it aligned with real operations.',
+        outcome: 'Faster knowledge access, contextual team copilots, and instant answers with zero hallucinations.',
+        problem: 'Internal knowledge and operating procedures remain scattered across docs, wikis, and chats.',
         solution:
-          'Generative AI tools, assistants, document intelligence, and workflow-aware AI systems.',
-        title: 'AI & Generative AI Solutions',
+          'Custom RAG (Retrieval-Augmented Generation) assistants, semantic search, and enterprise AI tools trained on your private data.',
+        title: 'Generative AI & Knowledge Systems',
       },
       {
         accent: 'cyan',
-        cta: 'Build a Voice AI agent',
+        cta: 'Improve call handling',
         href: '/contact?type=voice-ai',
-        outcome: 'More responsive communication and lower pressure on service teams.',
-        problem: 'Calls, inquiries, and repetitive conversations consume valuable team time.',
+        outcome: '24/7 call availability, zero customer hold times, and lower pressure on frontline teams.',
+        problem: 'High call volumes, repetitive inquiries, and after-hours calls overwhelm staff and cost leads.',
         solution:
-          'Voice AI agents for reception, support, booking, qualification, and workflow actions.',
-        title: 'Voice AI Solutions',
+          'Voice agents for customer support, appointment booking, triage, and lead qualification, with handoff to a person when needed.',
+        title: 'Voice Call Handling & Support',
       },
       {
         accent: 'cyan',
-        cta: 'Design agentic workflows',
-        href: '/contact?type=ai-agent',
-        outcome: 'Repeatable digital execution for research, routing, support, and operations.',
-        problem: 'Complex tasks need coordinated steps across tools, data, and decisions.',
+        cta: 'Automate document processing',
+        href: '/contact?type=document-ai',
+        outcome: '99%+ field extraction accuracy, near-instant document turnaround, and zero manual data entry.',
+        problem: 'Manual data entry from invoices, compliance reports, inspection certificates, and forms is slow and error-prone.',
         solution:
-          'AI agents and agentic workflows that reason through tasks and trigger business actions.',
-        title: 'AI Agents & Agentic Workflows',
+          'AI-powered document extraction pipelines, advanced OCR, layout parsing, and automated validation rules with human-in-the-loop review.',
+        title: 'Intelligent Document Processing (IDP)',
       },
       {
         cta: 'Automate a workflow',
         href: '/contact?type=automation',
-        outcome: 'Lower manual effort, fewer errors, and faster operational cycles.',
-        problem: 'Repetitive manual work slows delivery and creates avoidable mistakes.',
+        outcome: 'Lower manual effort, fewer errors, and faster operational cycles across tools.',
+        problem: 'Repetitive manual handoffs between separate software tools slow down operations and create mistakes.',
         solution:
-          'Automation flows for approvals, reporting, notifications, data movement, and task routing.',
+          'End-to-end automation flows for approvals, notifications, data movement, task routing, and operational schedules.',
         title: 'Business Process Automation',
       },
     ],
   },
   {
+    id: 'integration-insight',
     description:
       'Integration and insight systems that connect tools, expose data, and support better decisions.',
     title: 'Integration & Insight',
@@ -126,6 +139,15 @@ export const serviceGroups: ServiceGroup[] = [
         solution:
           'Practical transformation planning and implementation across software, data, and workflows.',
         title: 'Digital Transformation',
+      },
+      {
+        cta: 'Connect data pipelines',
+        href: '/contact?type=data-engineering',
+        outcome: 'Unified datasets, automated syncs, and clear data pipelines ready for analysis.',
+        problem: 'Data is siloed across separate tools and databases with no unified pipeline.',
+        solution:
+          'Data engineering, automated ETL syncs, warehouse modeling, and analytics pipelines.',
+        title: 'Data Engineering & Pipelines',
       },
     ],
   },

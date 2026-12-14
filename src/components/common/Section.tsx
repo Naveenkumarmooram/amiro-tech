@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 type SectionSpacing = 'standard' | 'compact' | 'spacious'
-type SectionTone = 'default' | 'soft' | 'surface'
+type SectionTone = 'default' | 'soft' | 'dark'
 
 type SectionProps = {
   children?: ReactNode

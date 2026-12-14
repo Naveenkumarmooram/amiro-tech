@@ -1,12 +1,12 @@
-import type { ComponentPropsWithoutRef } from 'react'
+import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 type SectionHeaderProps = {
   align?: 'start' | 'center'
   className?: string
   description?: string
   eyebrow?: string
-  title: string
-} & ComponentPropsWithoutRef<'div'>
+  title: ReactNode
+} & Omit<ComponentPropsWithoutRef<'div'>, 'title'>
 
 export function SectionHeader({
   align = 'start',
@@ -26,7 +26,7 @@ export function SectionHeader({
 
   return (
     <div className={classes} {...props}>
-      {eyebrow ? <p className="section-header__eyebrow">{eyebrow}</p> : null}
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h2 className="section-header__title">{title}</h2>
       {description ? <p className="section-header__description">{description}</p> : null}
     </div>

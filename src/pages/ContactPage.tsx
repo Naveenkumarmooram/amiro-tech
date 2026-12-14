@@ -1,12 +1,13 @@
 import { type FormEvent, useEffect, useMemo, useState } from 'react'
 
-import { Button, Card, Container, Grid, Section, SectionHeader, Stack } from '../components/common'
+import { Button, Card, Container, Icon, Section, SectionHeader } from '../components/common'
 import { office } from '../routes/office'
 
 const requirementTypes = [
   'Custom Software',
   'AI Solution',
   'Voice AI',
+  'Document AI & IDP',
   'AI Agent',
   'Automation',
   'Product Demo',
@@ -30,16 +31,14 @@ const productInterests = [
   'Other',
 ]
 
-const nextSteps = ['Review', 'Discovery Call', 'Solution Recommendation', 'Proposal / Demo']
-
-const trustItems = [
-  'Response within 24 Hours',
-  'Serving Clients Globally',
-  'Based in Bangalore',
-  'Product Demonstrations',
-]
-
 const quickInquiryTypes = ['Custom Software', 'AI Solution', 'Voice AI', 'Product Demo', 'Automation']
+
+const contactAssurances = [
+  { icon: 'clock' as const, title: 'Clear next steps', detail: 'Know what happens after you reach out.' },
+  { icon: 'users' as const, title: 'Expert consultation', detail: 'Talk through your goals with our team.' },
+  { icon: 'sparkle' as const, title: 'Tailored solutions', detail: 'Recommendations shaped around your needs.' },
+  { icon: 'shield' as const, title: 'Trusted partnership', detail: 'A practical partner from idea to delivery.' },
+]
 
 const faqs = [
   {
@@ -54,6 +53,14 @@ const faqs = [
     answer: 'Yes. We build practical AI, Voice AI, automation, and software systems around real operations.',
     question: 'Do you build AI and automation systems?',
   },
+  {
+    answer: 'Yes. We work with clients in India and internationally, both remotely and in person.',
+    question: 'Do you work with clients outside India?',
+  },
+  {
+    answer: 'Please do not send passwords, payment details or confidential data through this form. If your project involves sensitive material, mention it and we will agree a secure way to share it.',
+    question: 'What should I avoid sharing in the form?',
+  },
 ]
 
 export function ContactPage() {
@@ -66,7 +73,7 @@ export function ContactPage() {
   useEffect(() => {
     const query = new URLSearchParams(window.location.search)
     const products: Record<string, string> = { ims: 'IMS for NDT Labs', hr: 'HR Management System', 'voice-ai': 'Voice AI Agent', 'business-ops': 'Business Operations Platform' }
-    const intents: Record<string, string> = { 'product-demo': 'Product Demo', waitlist: 'Product Waitlist', 'early-access': 'Early Access', consultation: 'Consultation', 'product-enquiry': 'Other' }
+    const intents: Record<string, string> = { 'product-demo': 'Product Demo', waitlist: 'Product Waitlist', 'early-access': 'Early Access', consultation: 'Consultation', 'product-enquiry': 'Other', 'ai-solution': 'AI Solution', 'voice-ai': 'Voice AI', 'document-ai': 'Document AI & IDP', 'ai-agent': 'AI Agent', 'custom-software': 'Custom Software', 'similar-project': 'Custom Software' }
     const service = query.get('service') ?? ''
     // Static HTML has no query string; apply browser-only defaults after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -85,7 +92,7 @@ export function ContactPage() {
       return 'We will prepare a focused product demo conversation around your selected product.'
     }
 
-    if (['AI Solution', 'Voice AI', 'AI Agent'].includes(requirementType)) {
+    if (['AI Solution', 'Voice AI', 'Document AI & IDP', 'AI Agent'].includes(requirementType)) {
       return 'We will map the AI use case, data flow, human handoff, and safest first implementation.'
     }
 
@@ -151,204 +158,135 @@ export function ContactPage() {
   }
 
   return (
-    <div className="contact-redesign">
-      <Section className="page-hero contact-hero" spacing="spacious">
+    <>
+      <section className="page-hero contact-hero" id="contact-form">
+        <div className="contact-hero__map" aria-hidden="true" />
         <Container>
-          <div className="inner-hero-layout contact-hero__layout">
-            <Stack className="page-hero__content contact-hero__content" gap="xl">
-              <p className="page-hero__eyebrow">Contact</p>
-              <h1 className="page-hero__title">
-                Let’s build what’s next.
-              </h1>
-              <p className="page-hero__description">
-                Tell us about your business challenge, software requirement, AI initiative, or the
-                product you would like to explore.
+          <div className="contact-hero__inner">
+            <div className="contact-hero__copy">
+              <nav aria-label="Breadcrumb" className="crumbs">
+                <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span>
+              </nav>
+              <p className="eyebrow hero__fade">Contact</p>
+              <h1 className="hero__fade" style={{ ['--d' as string]: '100ms' }}>Tell us what you need to <em>build.</em></h1>
+              <p className="page-hero__lead hero__fade" style={{ ['--d' as string]: '220ms' }}>
+                Share your business challenge, software requirement, AI initiative or the product you would like to explore. We will recommend a clear next step.
               </p>
-            </Stack>
-          </div>
-        </Container>
-      </Section>
+              <div className="contact-details">
+                <a className="contact-detail" href="mailto:info@amirotechsolutions.com">
+                  <span className="contact-detail__icon"><Icon name="mail" /></span>
+                  <span><small>Email</small><strong>info@amirotechsolutions.com</strong></span>
+                </a>
+                <a className="contact-detail" href={office.mapUrl} target="_blank" rel="noopener noreferrer" id="office-location">
+                  <span className="contact-detail__icon"><Icon name="pin" /></span>
+                  <span><small>Our office</small><strong>{office.city}, {office.country}</strong></span>
+                </a>
+                <div className="contact-detail">
+                  <span className="contact-detail__icon"><Icon name="globe" /></span>
+                  <span><small>Coverage</small><strong>India &amp; international</strong></span>
+                </div>
+              </div>
+              <p className="contact-hero__address">
+                <strong>{office.companyName}</strong><br />
+                {office.name}, {office.street}, {office.city}, {office.region} – {office.postalCode}, {office.country}
+                {' · '}<a href={office.mapUrl} target="_blank" rel="noopener noreferrer">View on Google Maps <Icon name="external" /></a>
+              </p>
+            </div>
 
-      <Section className="contact-section" id="contact-form">
-        <Container>
-          <div className="contact-layout contact-layout--premium">
-            <Stack className="contact-sidebar" gap="xl">
-              <SectionHeader
-                description="Share your goals, ask a question, or explore a product. We’ll help you find the right next step."
-                eyebrow="Contact Details"
-                title="A direct line to our team."
-              />
-              <Grid columns={1} gap="sm">
-                <Card className="contact-detail" padding="compact">
-                  <span>Email</span>
-                  <a href="mailto:info@amirotechsolutions.com">info@amirotechsolutions.com</a>
-                </Card>
-                <Card className="contact-detail" padding="compact">
-                  <span id="office-location">Office location</span>
-                  <p><strong>{office.companyName}</strong><br />{office.name}<br />{office.street}<br />{office.city}, {office.region} – {office.postalCode}, {office.country}</p>
-                  <a href={office.mapUrl} target="_blank" rel="noopener noreferrer">View building on Google Maps</a>
-                </Card>
-                <Card className="contact-detail" padding="compact">
-                  <span>Global</span>
-                  <p>Serving Clients Globally</p>
-                </Card>
-              </Grid>
-            </Stack>
-
-            <Card className="contact-form-card" padding="spacious">
-              <div className="contact-form-shell">
-                <form className="contact-form" onSubmit={handleSubmit}>
-                  <div hidden aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-                  <Stack gap="sm">
-                    <h2 className="contact-form__title">Tell us about your project</h2>
-                    <p className="contact-form__helper">
-                      A few details are enough to start. Fields marked * are required.
-                    </p>
-                  </Stack>
-                  <div className="contact-quick" aria-label="Quick inquiry choices">
-                    <p className="contact-quick__label">Start with a quick choice</p>
-                    <div className="contact-quick__options">
-                      {quickInquiryTypes.map((type) => (
-                        <button
-                          aria-pressed={requirementType === type}
-                          className="contact-quick__button"
-                          key={type}
-                          onClick={() => setRequirementType(type)}
-                          type="button"
-                        >
-                          {type}
-                        </button>
-                      ))}
-                    </div>
+            <Card className="contact-form-panel" padding="spacious">
+              <form className="form" onSubmit={handleSubmit}>
+                <div hidden aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+                <div className="form__head">
+                  <span className="contact-form-panel__icon"><Icon name="mail" /></span>
+                  <div><h2>Get in Touch</h2>
+                  <p>A few details are enough to start. Fields marked * are required.</p>
                   </div>
-                  <div className="form-grid">
-                    <label>
-                      Name *
-                      <input autoComplete="name" name="name" placeholder="Your name" required type="text" />
-                    </label>
-                    <label>
-                      Company (optional)
-                      <input autoComplete="organization" name="company" placeholder="Company name" type="text" />
-                    </label>
-                    <label>
-                      Email *
-                      <input autoComplete="email" name="email" placeholder="you@company.com" required type="email" />
-                    </label>
-                    <label>
-                      Phone (optional)
-                      <input autoComplete="tel" name="phone" placeholder="Phone number" type="tel" />
-                    </label>
+                </div>
+                <div className="field" role="group" aria-label="Quick inquiry choices">
+                  <span>What is it about?</span>
+                  <div className="chips">
+                    {quickInquiryTypes.map((type) => (
+                      <button aria-pressed={requirementType === type} className="chip" key={type} onClick={() => setRequirementType(type)} type="button">
+                        {type}
+                      </button>
+                    ))}
                   </div>
-                  <label>
+                </div>
+                <div className="form__grid">
+                  <label className="field">Name *<input autoComplete="name" name="name" placeholder="Your name" required type="text" /></label>
+                  <label className="field"><span>Company <small>(optional)</small></span><input autoComplete="organization" name="company" placeholder="Company name" type="text" /></label>
+                  <label className="field">Work email *<input autoComplete="email" name="email" placeholder="you@company.com" required type="email" /></label>
+                  <label className="field"><span>Phone <small>(optional)</small></span><input autoComplete="tel" name="phone" placeholder="Phone number" type="tel" /></label>
+                  <label className="field">
                     How can we help? *
-                    <select
-                      name="requirementType"
-                      onChange={(event) => setRequirementType(event.target.value)}
-                      required
-                      value={requirementType}
-                    >
-                      <option disabled value="">
-                        Select a requirement
-                      </option>
-                      {requirementTypes.map((type) => (
-                        <option key={type}>{type}</option>
-                      ))}
+                    <select name="requirementType" onChange={(event) => setRequirementType(event.target.value)} required value={requirementType}>
+                      <option disabled value="">Select a requirement</option>
+                      {requirementTypes.map((type) => <option key={type}>{type}</option>)}
                     </select>
                   </label>
-                  <label>
-                    Product interest (optional)
-                    <select
-                      name="productInterest"
-                      onChange={(event) => setProductInterest(event.target.value)}
-                      value={productInterest}
-                    >
-                      {productInterests.map((product) => (
-                        <option key={product}>{product}</option>
-                      ))}
+                  <label className="field">
+                    <span>Product interest <small>(optional)</small></span>
+                    <select name="productInterest" onChange={(event) => setProductInterest(event.target.value)} value={productInterest}>
+                      {productInterests.map((product) => <option key={product}>{product}</option>)}
                     </select>
                   </label>
-                  <label>
-                    Project details *
-                    <textarea
-                      name="message"
-                      placeholder="Tell us about your business challenge, current workflow, timeline, or product interest."
-                      required
-                      rows={6}
-                    />
-                  </label>
-                  <div className="contact-form__insight" aria-live="polite">
-                    <span>Recommended next step</span>
-                    <p>{nextStepRecommendation}</p>
-                  </div>
-                  <div className="contact-form__actions">
-                    <Button className="contact-form__submit" size="lg" type="submit" disabled={delivery === 'sending' || delivery === 'sent'}>
-                      {delivery === 'sending' ? 'Sending…' : delivery === 'sent' ? 'Request submitted' : directSubmission ? 'Send enquiry' : 'Prepare Email Inquiry'}
-                    </Button>
-                    <a className="contact-form__email-link" href="mailto:info@amirotechsolutions.com">
-                      Email directly
-                    </a>
-                  </div>
-                  <p className="contact-form__delivery-note" role="status">
-                    {directSubmission
-                      ? delivery === 'sent' ? 'Your enquiry was accepted for email delivery. Our team will review your request.' : delivery === 'error' ? 'We could not confirm submission. Your details are still here. Please email us directly if you need help.' : 'Your enquiry will be emailed to our team when you select Send enquiry.'
-                      : emailDraftOpened
-                      ? 'Your email app should open with your enquiry. Please send the email there to complete your request. If nothing opens, email info@amirotechsolutions.com directly; your details remain in this form.'
-                      : 'Opens a draft in your email app. Review and send it to complete your enquiry. No message is sent automatically.'}
-                  </p>
-                  <details className="contact-form__privacy" id="enquiry-privacy">
-                    <summary>How your enquiry details are used</summary>
-                    <p>Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">website terms</a>.</p>
-                    <p>This form prepares or sends your contact details and message to Amiro Tech Solutions Pvt Ltd to respond to your enquiry. Direct submissions pass through our email delivery provider. Please do not include passwords, payment information, or confidential project data. For questions about your information, contact <a href="mailto:info@amirotechsolutions.com">info@amirotechsolutions.com</a>.</p>
-                  </details>
-                </form>
-              </div>
-              <div className="contact-trust" aria-label="Trust indicators">
-                {trustItems.map((item) => (
-                  <span className="contact-trust__chip" key={item}>
-                    <span aria-hidden="true">✓</span>
-                    {item}
-                  </span>
-                ))}
-              </div>
+                </div>
+                <label className="field">
+                  Project details *
+                  <textarea name="message" placeholder="Describe the business challenge, current workflow, timeline or product interest." required rows={6} />
+                </label>
+                <div className="form__insight" aria-live="polite">
+                  <Icon name="info" />
+                  <p><b>Recommended next step</b>{nextStepRecommendation}</p>
+                </div>
+                <div className="actions">
+                  <Button size="lg" type="submit" disabled={delivery === 'sending' || delivery === 'sent'}>
+                    {delivery === 'sending' ? 'Sending…' : delivery === 'sent' ? 'Request submitted' : directSubmission ? 'Send enquiry' : 'Prepare email enquiry'}
+                    {delivery === 'idle' ? <Icon name="arrow" /> : null}
+                  </Button>
+                  <a className="text-link" href="mailto:info@amirotechsolutions.com">Or email us directly</a>
+                </div>
+                <p className="form__note" role="status">
+                  {directSubmission
+                    ? delivery === 'sent' ? 'Your enquiry was accepted for email delivery. Our team will review your request.' : delivery === 'error' ? 'We could not confirm submission. Your details are still here. Please email us directly if you need help.' : 'Your enquiry will be emailed to our team when you select Send enquiry.'
+                    : emailDraftOpened
+                    ? 'Your email app should open with your enquiry. Please send the email there to complete your request. If nothing opens, email info@amirotechsolutions.com directly; your details remain in this form.'
+                    : 'This opens a pre-filled draft in your email app. Review and send it to complete your enquiry — nothing is sent automatically.'}
+                </p>
+                <details className="form__privacy" id="enquiry-privacy">
+                  <summary>How your enquiry details are used</summary>
+                  <p>This form prepares or sends your contact details and message to Amiro Tech Solutions Pvt Ltd to respond to your enquiry. Direct submissions pass through our email delivery provider. Please do not include passwords, payment information, or confidential project data. For questions about your information, contact <a href="mailto:info@amirotechsolutions.com">info@amirotechsolutions.com</a>.</p>
+                  <p>Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">website terms</a>.</p>
+                </details>
+              </form>
             </Card>
           </div>
+          <ul className="contact-assurances" aria-label="What you can expect">
+            {contactAssurances.map((item) => (
+              <li className="contact-assurances__item" key={item.title}>
+                <Icon name={item.icon} />
+                <span><strong>{item.title}</strong><small>{item.detail}</small></span>
+              </li>
+            ))}
+          </ul>
         </Container>
-      </Section>
+      </section>
 
-      <Section className="page-section page-section--soft">
+      <Section>
         <Container>
-          <Stack gap="xl">
-            <SectionHeader
-              description="After you submit an inquiry, we review the business context and suggest the clearest next step."
-              eyebrow="What Happens Next"
-              title="A simple path from inquiry to discovery."
-            />
-            <div className="contact-next">
-              {nextSteps.map((step, index) => (
-                <Card className="page-card contact-next__card" key={step}>
-                  <Stack gap="sm">
-                    <span className="page-card__number">{String(index + 1).padStart(2, '0')}</span>
-                    <h2 className="page-card__title">{step}</h2>
-                    <p className="page-card__text">
-                      We clarify goals, constraints, and the most practical route forward.
-                    </p>
-                  </Stack>
-                </Card>
+          <div className="split">
+            <SectionHeader eyebrow="FAQ" title="Common questions." />
+            <div className="faq">
+              {faqs.map((faq) => (
+                <details key={faq.question}>
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
               ))}
             </div>
-            <Grid columns={3}>
-              {faqs.map((faq) => (
-                <Card className="page-card" key={faq.question}>
-                  <Stack gap="sm">
-                    <h2 className="page-card__title">{faq.question}</h2>
-                    <p className="page-card__text">{faq.answer}</p>
-                  </Stack>
-                </Card>
-              ))}
-            </Grid>
-          </Stack>
+          </div>
         </Container>
       </Section>
-    </div>
+    </>
   )
 }

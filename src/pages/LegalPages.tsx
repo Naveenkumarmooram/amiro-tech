@@ -1,20 +1,31 @@
 import type { ReactNode } from 'react'
-import { Container } from '../components/common'
+import { Container, PageHero, Section } from '../components/common'
 import { office } from '../routes/office'
 
 type PolicySection = { title: string; content: ReactNode }
 const email = <a href="mailto:info@amirotechsolutions.com">info@amirotechsolutions.com</a>
 
+// Set to '' once the policies have been approved by legal counsel.
+const policyStatus = 'Draft · Pending approval'
+
 function PolicyPage({ title, introduction, sections }: { title: string; introduction: string; sections: PolicySection[] }) {
-  return <div className="policy-page"><Container>
-    <header><p className="policy-eyebrow">Amiro Tech / Legal & Privacy</p><h1>{title}</h1><p>{introduction}</p><div className="policy-meta"><time dateTime="2026-10-07">Updated 7 October 2026</time><span>Draft · Pending approval</span></div></header>
-    <div className="policy-layout"><nav aria-label="On this page"><p className="policy-nav-title">On this page</p>{sections.map((section, index) => <a key={section.title} href={`#policy-${index + 1}`}>{String(index + 1).padStart(2, '0')} · {section.title}</a>)}<a href="#policy-contact">Contact us</a></nav>
-      <div>{sections.map((section, index) => <section key={section.title} id={`policy-${index + 1}`}><h2>{section.title}</h2>{section.content}</section>)}
-        <section className="policy-contact" id="policy-contact"><h2>Contact us</h2><p>Questions about this notice? Contact our team at {email}.</p><address>{office.companyName}<br />{office.name}<br />{office.street}<br />{office.city}, {office.region} {office.postalCode}, {office.country}</address></section>
-      </div>
-    </div>
-    <nav className="policy-related" aria-label="Related policies"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms & Conditions</a><a href="/cookie-policy">Cookies & External Services</a></nav>
-  </Container></div>
+  return <>
+    <PageHero crumb={title} eyebrow="Legal & privacy" title={title} lead={introduction}>
+      <p className="status-note"><time dateTime="2026-10-07">Last updated 7 October 2026</time>{policyStatus ? <span>· {policyStatus}</span> : null}</p>
+    </PageHero>
+    <Section>
+      <Container>
+        <div className="policy">
+          <nav aria-label="On this page"><p>On this page</p>{sections.map((section, index) => <a key={section.title} href={`#policy-${index + 1}`}>{section.title}</a>)}<a href="#policy-contact">Contact us</a></nav>
+          <div className="policy__body">
+            {sections.map((section, index) => <section key={section.title} id={`policy-${index + 1}`}><h2>{String(index + 1).padStart(2, '0')}. {section.title}</h2>{section.content}</section>)}
+            <section id="policy-contact"><h2>Contact us</h2><p>Questions about this notice? Contact our team at {email}.</p><address>{office.companyName}<br />{office.name}<br />{office.street}<br />{office.city}, {office.region} {office.postalCode}, {office.country}</address></section>
+            <nav className="policy-related" aria-label="Related policies"><a className="tag" href="/privacy-policy">Privacy Policy</a><a className="tag" href="/terms-and-conditions">Terms &amp; Conditions</a><a className="tag" href="/cookie-policy">Cookies &amp; External Services</a></nav>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  </>
 }
 
 export function PrivacyPolicyPage() {

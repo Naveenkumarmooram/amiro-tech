@@ -1,120 +1,99 @@
-import { Button, Card, Container, Grid, Section, SectionHeader, Stack } from '../components/common'
-import { ProcessHeroVisual } from '../components/visuals'
-
-const deliverySteps = [
-  {
-    description: 'Clarify the business problem, users, workflow, success criteria, and constraints.',
-    title: 'Discovery',
-  },
-  {
-    description: 'Define the right product shape, user flow, features, and implementation roadmap.',
-    title: 'Solution Design',
-  },
-  {
-    description: 'Create a scalable technical foundation for data, integrations, AI, and future growth.',
-    title: 'Architecture',
-  },
-  {
-    description: 'Build clean, maintainable software with practical engineering discipline.',
-    title: 'Development',
-  },
-  {
-    description: 'Validate functionality, usability, edge cases, and business-critical workflows.',
-    title: 'Testing',
-  },
-  {
-    description: 'Launch the system, support handover, train users, and monitor adoption.',
-    title: 'Deployment',
-  },
-  {
-    description: 'Measure usage, improve workflows, and add features as the business evolves.',
-    title: 'Continuous Improvement',
-  },
-]
-
-const collaborationSteps = ['Discovery call', 'Workflow mapping', 'Build reviews', 'Launch support']
+import { Button, Container, CtaBand, Icon, Section, SectionHeader } from '../components/common'
+import { deliverySteps, governance } from '../data/site'
+import { TouchpointFlow } from '../components/process/TouchpointFlow'
+import { ProcessHeroVisual, ProcessWorkflow } from '../components/graphics/SiteGraphics'
 
 export function ProcessPage() {
   return (
     <>
-      <Section className="page-hero" spacing="spacious">
+      <section className="page-hero process-hero">
+        <div className="orbs orbs--soft" aria-hidden="true"><i /><i /><i /></div>
         <Container>
-          <div className="inner-hero-layout page-hero__content">
-            <Stack gap="xl">
-              <Stack gap="lg">
-                <p className="page-hero__eyebrow">Process</p>
-                <h1 className="page-hero__title">A Clear Delivery Model for Software &amp; AI Projects</h1>
-                <p className="page-hero__description">
-                  We guide projects from business discovery to launch and continuous improvement
-                  with clear ownership, practical architecture, and steady collaboration.
-                </p>
-              </Stack>
-              <div className="home-actions">
-                <Button href="/contact?type=consultation" size="lg">
-                  Start Discovery
-                </Button>
-                <Button href="/services" size="lg" variant="secondary">
-                  View Services
-                </Button>
+          <div className="process-hero__inner">
+            <div className="process-hero__copy">
+              <nav aria-label="Breadcrumb" className="crumbs">
+                <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Process</span>
+              </nav>
+              <p className="eyebrow hero__fade">Delivery process</p>
+              <h1 className="hero__fade" style={{ ['--d' as string]: '100ms' }}>
+                A clear, reviewable <em>delivery model.</em>
+              </h1>
+              <p className="page-hero__lead hero__fade" style={{ ['--d' as string]: '220ms' }}>
+                We guide projects from discovery to launch and ongoing improvement with defined stages, agreed outputs and regular checkpoints.
+              </p>
+              <div className="actions hero__fade" style={{ ['--d' as string]: '340ms' }}>
+                <Button href="/contact?type=consultation" size="lg">Start with discovery <Icon name="arrow" /></Button>
+                <Button href="/services" size="lg" variant="secondary">View services</Button>
               </div>
-            </Stack>
-            <ProcessHeroVisual />
+            </div>
+            <div className="process-hero__visual hero__fade" style={{ ['--d' as string]: '220ms' }}>
+              <ProcessHeroVisual steps={deliverySteps} />
+            </div>
+          </div>
+          <ProcessWorkflow />
+        </Container>
+      </section>
+
+      <Section>
+        <Container>
+          <SectionHeader
+            eyebrow="Stages & outputs"
+            title="What happens at each stage — and what you receive."
+            description="Each stage reduces uncertainty and ends with agreed outputs before the next begins."
+          />
+          <ol className="steps-v" style={{ marginTop: 48 }}>
+            {deliverySteps.map((s, i) => (
+              <li className="steps-v__item" key={s.title}>
+                <div className="steps-v__lead">
+                  <div className="steps-v__badge-row">
+                    <span className="steps-v__badge">Stage 0{i + 1}</span>
+                    <span className="steps-v__indicator" />
+                  </div>
+                  <h3 className="steps-v__title">{s.title}</h3>
+                  <p className="steps-v__summary">{s.summary}</p>
+                </div>
+                <div className="steps-v__content">
+                  <p className="steps-v__detail">{s.detail}</p>
+                  <div className="steps-v__outputs">
+                    <span className="steps-v__outputs-label">Key Deliverables</span>
+                    <div className="tags">
+                      {s.outputs.map((o) => (
+                        <span className="tag tag--output" key={o}>
+                          <Icon name="check" /> {o}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </Section>
+
+      <Section tone="dark">
+        <Container>
+          <SectionHeader eyebrow="Engagement standards" title="Controls built into every engagement." />
+          <div className="gov" style={{ marginTop: 48 }}>
+            {governance.map((g) => (
+              <div className="gov__item" key={g.title}>
+                <span className="icon-tile"><Icon name={g.icon} /></span>
+                <h3>{g.title}</h3>
+                <p>{g.text}</p>
+              </div>
+            ))}
           </div>
         </Container>
       </Section>
 
-      <Section className="page-section">
+      <Section tone="soft">
         <Container>
-          <Stack gap="xl">
-            <SectionHeader
-              description="Each phase reduces uncertainty and moves the project closer to a useful, reliable business system."
-              eyebrow="Our Delivery Model"
-              title="From discovery to continuous improvement."
-            />
-            <div className="process-timeline">
-              {deliverySteps.map((step, index) => (
-                <Card className="process-timeline__item" key={step.title}>
-                  <Stack gap="sm">
-                    <span className="process-timeline__number">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <h2 className="page-card__title">{step.title}</h2>
-                    <p className="page-card__text">{step.description}</p>
-                  </Stack>
-                </Card>
-              ))}
-            </div>
-          </Stack>
+          <SectionHeader eyebrow="Collaboration" title="How you stay involved." description="Clients stay close to the work through structured touchpoints." />
+          <TouchpointFlow />
         </Container>
       </Section>
 
-      <Section className="page-section page-section--soft">
-        <Container>
-          <Stack gap="xl">
-            <SectionHeader
-              description="Clients stay close to the work through structured checkpoints, reviews, and adoption support."
-              eyebrow="Collaboration"
-              title="Client Collaboration Timeline"
-            />
-            <Grid columns={4}>
-              {collaborationSteps.map((step) => (
-                <Card className="page-card" key={step} padding="compact">
-                  <Stack gap="sm">
-                    <span className="page-card__marker" />
-                    <h2 className="page-card__title">{step}</h2>
-                  </Stack>
-                </Card>
-              ))}
-            </Grid>
-            <div className="home-actions">
-              <Button href="/contact?type=consultation">Discuss Your Project</Button>
-              <Button href="/contact" variant="secondary">
-                Contact Us
-              </Button>
-            </div>
-          </Stack>
-        </Container>
-      </Section>
+      <CtaBand title="Ready to start with discovery?" />
     </>
   )
 }
